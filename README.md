@@ -6,7 +6,7 @@
 
 ## 👋 Hey there
 
-I'm a PhD student working on superconducting qubits, and this repo is my attempt to write the introduction I wish I'd had when I started. It's a tutorial built **from scratch**, assuming nothing beyond undergraduate physics and a little linear algebra, for anyone who wants to pick up the field and actually understand *why* the hardware looks the way it does.
+I'm a PhD student who spent a year on superconducting qubits, and this repo is my attempt to write the introduction I wish I'd had when I started. It's a tutorial built **from scratch**, assuming nothing beyond undergraduate physics and a little linear algebra, for anyone who wants to pick up the field and actually understand *why* the hardware looks the way it does.
 
 I wrote every explanation in my own words, teaching standard, publicly known physics. Where it helps, I point you to the canonical reviews and textbooks so you can go deeper. My goal is simple: take you from "what is a qubit?" all the way to a first look at quantum error correction, one chapter at a time.
 
