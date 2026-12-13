@@ -1,3 +1,33 @@
+# Fact-check, 14 December 2026
+
+An independent pass re-derived the equations in every chapter, recomputed the
+numbers in Python, and checked the device claims and citations against their
+sources. No derivation was wrong; these passages were misleading or loose.
+
+## Corrections
+
+| Where | Finding | Correction |
+|---|---|---|
+| Ch06 worked example | The headline 99.6% assumed a cavity already at steady state; a 500 ns square pulse from an empty cavity gives SNR about 2.8 and about 97% | Steady-state and from-vacuum cases are now separate steps; from vacuum, 0.75-1 us reaches about 99.4-99.5% before $T_1$ takes over |
+| Ch06 pitfalls | "Only squeezing beats" the Caves limit | Only a phase-sensitive (degenerate) amplifier avoids it, for the quadrature it amplifies |
+| Ch06 takeaways | SNR rate formula lacked its assumptions | States $n_{\mathrm{add}}=\tfrac12$ and a cavity at steady state |
+| Ch01 design example | Leading-order formulas called "self-consistent"; exact diagonalization gives $f_{01}\approx4.98$ GHz and $\alpha/2\pi\approx-354$ MHz, not $-300$ | Exact values quoted, design iterates numerically (lab 09) |
+| Ch01 readout | "Lamb shift" used for the state-independent cavity offset | Renamed the common cavity shift |
+| Ch03 step 4 | Growth of $\epsilon_m$ credited to $2^{4m+5}$ alone | $2^{4m}/m!$ and $(E_J/2E_C)^{m/2}$ together: $16\times5=80$ |
+| Ch08 tunable coupler | Rotating-wave form presented as the Yan et al. result | Counter-rotating $-1/\Sigma_i$ terms added; they shift the null point |
+| Ch08 cross-resonance | Sign of the transmitted tone "depends on the control"; frequencies "kill" the rate | Amplitude depends on the control, sign flips only in the straddling window $0<\Delta<-\alpha_c$; the rate diverges near $\Delta=0,-\alpha_c$ and has no zero |
+| Ch11 Ramsey | X90 said to give $(\vert0\rangle+\vert1\rangle)/\sqrt2$ | That is a Y90; an X90 gives $(\vert0\rangle-i\vert1\rangle)/\sqrt2$ |
+| Ch11 interleaved RB | Caption said "exactly the amount G contributes" | Approximately, as the bound E below shows |
+| Ch11 pulses per Clifford | "~1.5-2 native pulses" | 1.875 for $\{I,\pm X/2,\pm Y/2,X,Y\}$, exactly 1.0 X90 with virtual Z (Ch07) |
+| Ch12 | Magic-state distillation "typically the dominant" cost | Historically one of the largest; improved distillation and cultivation have cut its share |
+
+## Validation
+
+All 12 labs passed `run_labs.py --all --check`, and the repository checker
+reported 0 errors. The two readout numbers were recomputed by integrating the
+transient pointer fields. Every arXiv identifier was checked against its arXiv
+title and journal reference, and every DOI against Crossref.
+
 # Repository review, 31 October 2026
 
 This pass checked every chapter, lab README and the reading list again, with

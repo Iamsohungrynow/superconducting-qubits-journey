@@ -110,9 +110,9 @@ The dwell estimate is perturbative: the isolated two-state block instead gives $
 
 Insert a third element (a tunable transmon/SQUID) between the qubits. Now there are **two coupling paths** that *interfere*, the direct one and an indirect one through a virtual coupler excitation (circuit (b) in the coupling figure above):
 
-$$g_\text{eff} = g_\text{direct} + \frac{g_1 g_2}{2}\!\left(\frac{1}{\Delta_1} + \frac{1}{\Delta_2}\right).$$
+$$g_\text{eff} \approx g_\text{direct} + \frac{g_1 g_2}{2}\!\left(\frac{1}{\Delta_1} + \frac{1}{\Delta_2} - \frac{1}{\Sigma_1} - \frac{1}{\Sigma_2}\right),\qquad \Sigma_i=\omega_i+\omega_c .$$
 
-The indirect term's *sign* is set by the coupler frequency, where $\Delta_i=\omega_i-\omega_c$ are signed qubit-coupler detunings in this convention, so flux-tuning the coupler can make the two paths cancel.
+The indirect term's *sign* is set by the coupler frequency, where $\Delta_i=\omega_i-\omega_c$ are signed qubit-coupler detunings in this convention, so flux-tuning the coupler can make the two paths cancel. The counter-rotating $1/\Sigma_i$ terms are smaller (Yan *et al.* keep them), but they shift the flux at which the cancellation happens; drop them and you have the rotating-wave form.
 
 ```mermaid
 flowchart TD
@@ -133,7 +133,7 @@ Crucially, $g_\text{eff}=0$ and $\zeta_{ZZ}=0$ occur at generally *different but
 
 ## Cross-resonance: all-microwave entanglement
 
-Tunable approaches need flux lines. The **cross-resonance (CR)** gate avoids them: keep two *fixed-frequency* qubits statically coupled (strength $J$), and drive the **control** qubit at the **target's** frequency. The static coupling transmits a weak resonant tone to the target whose sign depends on the control's state: a $ZX$ interaction.
+Tunable approaches need flux lines. The **cross-resonance (CR)** gate avoids them: keep two *fixed-frequency* qubits statically coupled (strength $J$), and drive the **control** qubit at the **target's** frequency. The static coupling transmits a weak resonant tone to the target whose amplitude depends on the control's state (and flips sign in the straddling window $0<\Delta<-\alpha_c$, where the target sits between the control's two lowest transitions): a $ZX$ interaction.
 
 $$H_\text{CR} \approx \underbrace{\Omega_d\,\frac{J\alpha_c}{\Delta(\Delta+\alpha_c)}}_{\mu_{ZX}}\frac{ZX}{2} \;+\; \nu\, IX \;+\;\text{(IY, ZI, ZZ terms)}.$$
 
@@ -148,7 +148,7 @@ The raw gate is **not** a clean $ZX$; calibration must remove spurious terms:
 | $ZI/IZ$ | Stark shifts | no | frame change / calibration |
 | $ZZ$ | higher levels | no | echo / tunable detuning |
 
-**Echoed-CR**: insert a control $\pi$-pulse and flip the drive phase halfway. The echo cancels selected single-qubit and drive-odd terms by combining control pi pulses with drive phase reversal; the desired ZX term is retained after choosing the calibrated frame. Because the rate is $\propto J\Omega_d/\Delta$ with all factors small, CR is intrinsically **slower** (hundreds of ns). And the $\alpha_c/(\alpha_c+\Delta)$ structure means certain frequency combinations kill or blow up the rate: this is the **frequency-collision** problem that makes fixed-frequency CR processors demand careful frequency targeting.
+**Echoed-CR**: insert a control $\pi$-pulse and flip the drive phase halfway. The echo cancels selected single-qubit and drive-odd terms by combining control pi pulses with drive phase reversal; the desired ZX term is retained after choosing the calibrated frame. Because the rate is $\propto J\Omega_d/\Delta$ with all factors small, CR is intrinsically **slower** (hundreds of ns). And the $1/[\Delta(\Delta+\alpha_c)]$ structure makes the rate diverge near $\Delta\approx0$ and $\Delta\approx-\alpha_c$ (where the perturbative picture breaks down and unwanted transitions turn on) and shrink quickly outside the straddling window: this is the **frequency-collision** problem that makes fixed-frequency CR processors demand careful frequency targeting.
 
 A calibrated echoed-CR pulse usually realizes $ZX_{\pi/2}=\exp[-i(\pi/4)Z\otimes X]$ up to echoed terms and frame phases; single-qubit rotations then compile it to CNOT. Likewise, $\mathrm{CNOT}=(I\otimes H)\,\mathrm{CZ}\,(I\otimes H)$.
 

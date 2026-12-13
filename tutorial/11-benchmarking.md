@@ -51,7 +51,7 @@ $$
 
 Step by step:
 
-1. The first $\pi/2$ pulse maps $|0\rangle$ to an equator superposition $(|0\rangle+|1\rangle)/\sqrt{2}$.
+1. The first $\pi/2$ pulse maps $|0\rangle$ to an equator superposition: $(|0\rangle+|1\rangle)/\sqrt{2}$ for a Y90, or $(|0\rangle-i|1\rangle)/\sqrt{2}$ for the X90 of Chapter 07, which only shifts the phase reference $\phi$.
 2. During the delay $\tau$ the Bloch vector precesses in the rotating frame at the detuning $\delta\omega = \omega_{\text{drive}} - \omega_q = 2\pi\Delta f$, accumulating phase $\delta\omega\,\tau$.
 3. Dephasing randomizes that phase across the ensemble; averaging gives a contrast factor $e^{-\tau/T_2^*}$ (or a *Gaussian* $e^{-(\tau/T_2^*)^2}$ when slow $1/f$ noise dominates).
 4. The second $\pi/2$ pulse converts accumulated phase into population: projecting back gives $P=\tfrac12[1+e^{-\tau/T_2^*}\cos(\delta\omega\tau+\phi)]$.
@@ -69,7 +69,7 @@ Here $A$ and $B$ absorb time-independent SPAM into *offset and amplitude*, so th
 
 ![Two circuit diagrams on one qubit starting in |0>. Standard RB: random Clifford gates C1, C2, C3 through Cm followed by a green recovery Clifford and a measurement of survival probability. Interleaved RB: the same, with an orange gate G inserted after every random Clifford](figures/11-rb-sequence.png)
 
-*Randomized benchmarking in two lines. Because the recovery gate undoes the whole random sequence, an ideal device always returns to $|0\rangle$; errors make the survival probability decay with length $m$. Interleaving the gate $G$ under test makes the decay faster by exactly the amount $G$ contributes, which interleaved RB (below) extracts.*
+*Randomized benchmarking in two lines. Because the recovery gate undoes the whole random sequence, an ideal device always returns to $|0\rangle$; errors make the survival probability decay with length $m$. Interleaving the gate $G$ under test makes the decay faster by approximately the amount $G$ contributes, which interleaved RB (below) extracts.*
 
 ### Why one number? The twirl
 
@@ -90,7 +90,7 @@ The average error per Clifford follows:
 
 $$ r = \frac{(d-1)(1-p)}{d}, \qquad d = 2^{n}, \qquad F_{\text{avg}} = p + \frac{1-p}{d} = 1 - r. $$
 
-> **Pitfall.** $r$ is per **Clifford**, not per physical gate. A single-qubit Clifford often compiles to ~1.5-2 native pulses, so the native-gate error is roughly $r$ divided by the average native-gates-per-Clifford. Always state the assumption.
+> **Pitfall.** $r$ is per **Clifford**, not per physical gate. How many native pulses a single-qubit Clifford takes depends on the compiler: 1.875 on average for the gate set $\{I,\pm X/2,\pm Y/2,X,Y\}$, but exactly 1.0 X90 when $Z$ rotations are virtual (Chapter 07). The native-gate error is roughly $r$ divided by that number, so always state which one you used.
 
 ![Randomized benchmarking decay curves: two curves with identical decay constant but different SPAM offsets, plus a faster-decaying interleaved curve, showing that SPAM moves only the amplitude and offset while gate error alone sets the decay](figures/11-rb-decay.png)
 
@@ -182,7 +182,7 @@ $$
 | $F_{\text{avg}}$ | average gate fidelity | $p+(1-p)/d$ | $=1-r$ |
 | $F_{\text{pro}}$ | process / entanglement fidelity | $\frac{(d+1)F_{\text{avg}}-1}{d}$ | not directly equal to $F_{\text{avg}}$ |
 | $r$ | avg error per **Clifford** | $(d-1)(1-p)/d$ | per Clifford, not per gate |
-| per-gate error | physical-gate error | $\approx r\,/\,1.5\text{ to }2$ | divide by compiling factor |
+| per-gate error | physical-gate error | $\approx r\,/\,(\text{native pulses per Clifford})$ | divide by compiling factor |
 | $F_a$ | readout assignment fidelity | $1-\tfrac12[P(1\vert 0)+P(0\vert 1)]$ | reported **separately** from RB |
 | $F_{\text{XEB}}$ | linear-XEB estimator | $2^n\langle P_{\text{ideal}}\rangle-1$ | approximates circuit fidelity under the XEB noise model |
 

@@ -179,7 +179,7 @@ A **logical qubit** is the protected two-level subspace, manipulated *only* thro
 
 - **Transversal gates** act qubit by qubit, for example the same single-qubit gate on every physical qubit or CNOTs between matching qubits of two code blocks, giving some Clifford operations cheaply and fault-tolerantly.
 - **Lattice surgery** merges and splits surface-code patches to realize two-qubit logical operations (e.g. logical $\mathrm{CNOT}$) using only the same nearest-neighbour checks.
-- **Magic-state distillation** supplies the non-Clifford gates (the $T$ gate) that no transversal surface-code operation provides, and it is typically the *dominant* resource cost in fault-tolerant estimates.
+- **Magic-state distillation** supplies the non-Clifford gates (the $T$ gate) that no transversal surface-code operation provides, and it has historically been one of the largest costs in fault-tolerant resource estimates, although improved distillation and newer "cultivation" protocols have reduced its share considerably.
 
 [Acharya et al. (2024 preprint; Nature 2025)](https://arxiv.org/abs/2408.13687) report $\Lambda=2.14\pm0.02$ and a distance-7 logical memory lifetime $2.4\pm0.3$ times that of its best physical qubit. These are measured results from that experiment, not illustrative inputs to the scaling model above. Below-threshold memory is an important step; universal fault-tolerant computation additionally needs logical gates and their supporting resources.
 
@@ -199,7 +199,7 @@ A **logical qubit** is the protected two-level subspace, manipulated *only* thro
 - A **stabilizer code** protects the joint $+1$ eigenspace of commuting Paulis; biased repetition codes lead to Shor $[[9,1,3]]$ and then surface codes, where formal $[[n,k,d]]$ distance gives $t=\lfloor(d-1)/2\rfloor$.
 - The **surface code** uses 2D nearest-neighbour local checks, weight-4 in the bulk and lower weight at boundaries; noisy syndromes force $(2{+}1)$D spacetime decoding.
 - The **threshold theorem**: under the assumed local-noise and decoder model, below $p_{\text{th}}$, $p_L$ drops exponentially with $d$; empirically $\Lambda>1$ across a controlled family of distances is operational evidence that scaling is winning for that memory experiment.
-- A **logical qubit** is the protected subspace; reaching computation needs lattice surgery and magic-state distillation, often the dominant fault-tolerance cost.
+- A **logical qubit** is the protected subspace; reaching computation needs lattice surgery and magic states, historically one of the largest fault-tolerance costs.
 
 ## Go deeper
 
